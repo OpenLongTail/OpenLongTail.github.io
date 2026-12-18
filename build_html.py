@@ -121,10 +121,10 @@ def render_authors():
             out.append(f'<a class="author-link" href="{url}" target="_blank" rel="noopener">{inner}</a>')
         else:
             out.append(f'<span class="author-link">{inner}</span>')
-    return ", ".join(out)
+    return " ".join(out)
 
 def render_affils():
-    return " &nbsp; ".join(f'<sup>{i+1}</sup>{a}' for i, a in enumerate(AFFIL))
+    return " ".join(f'<span><sup>{i+1}</sup>{a}</span>' for i, a in enumerate(AFFIL))
 
 def build_eval_table():
     # Table 2 of the paper (closed-loop AlpaSim, 53 events x 2 rollouts).
@@ -284,6 +284,13 @@ BIBTEX = """@misc{liu2026openlongtailgenerativescalinglongtail,
       url={https://arxiv.org/abs/2607.09655},
 }"""
 
+LAUREL = """<svg aria-hidden="true" viewBox="0 0 28 36" fill="currentColor">
+          <path d="M25 35 C9 31 3 19 10 8 C5 21 13 30 25 34Z
+            M10 10Q9 4 17 1Q16 7 10 10 M7 16Q1 10 6 4Q9 10 7 16 M7 22Q1 21 0 12Q6 14 7 22
+            M10 28Q3 28 1 21Q7 22 10 28 M17 33Q8 35 5 29Q11 28 17 33 M9 17Q9 10 16 9Q15 14 9 17
+            M10 23Q9 17 16 15Q15 21 10 23 M14 28Q11 22 17 20Q18 25 14 28 M21 32Q15 29 20 24Q23 29 21 32"/>
+        </svg>"""
+
 HTML = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -296,7 +303,7 @@ HTML = f"""<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-<link rel="stylesheet" href="assets/css/index.css?v=20">
+<link rel="stylesheet" href="assets/css/index.css?v=23">
 </head>
 <body>
 
@@ -352,9 +359,20 @@ HTML = f"""<!DOCTYPE html>
     <div class="authors">{render_authors()}</div>
     <div class="affiliations">{render_affils()}</div>
     <div class="author-notes"><sup>*</sup>Equal contribution &nbsp;&nbsp; <sup>&dagger;</sup>Corresponding author</div>
+    <div class="honors">
+      <a class="venue" href="https://iclr.cc/Conferences/2027" target="_blank" rel="noopener">
+        <strong>ICLR 2027</strong>
+        <span>International Conference on Learning Representations</span>
+      </a>
+      <a class="award" href="https://arlo0o.github.io/Grounded-Driving-World-Models_Workshop/#awards"
+         target="_blank" rel="noopener" title="Grounded 4D Multimodal World Models for Autonomous Driving Decision Making">
+        <strong>{LAUREL}Best Paper Award{LAUREL}</strong>
+        <span>CoRL 2026 Workshop on Grounded&nbsp;4D Multimodal World Models</span>
+      </a>
+    </div>
     <div class="links">
       <a class="link-button" href="https://arxiv.org/pdf/2607.09655" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i> Paper</a>
-      <a class="link-button" href="https://arxiv.org/abs/2607.09655" target="_blank" rel="noopener"><i class="ai ai-arxiv"></i> arXiv</a>
+      <a class="link-button" href="https://arxiv.org/abs/2607.09655" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> arXiv</a>
       <a class="link-button" href="https://github.com/phai-lab/OpenLongTail" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
     </div>
   </div>
@@ -492,7 +510,7 @@ HTML = f"""<!DOCTYPE html>
 <div class="back-to-top-wrap"><button class="back-to-top" id="backTop">
   <i class="fas fa-arrow-up"></i><span class="back-to-top-label">Back to top</span></button></div>
 
-<script src="assets/js/main.js?v=19"></script>
+<script src="assets/js/main.js?v=20"></script>
 </body>
 </html>"""
 

@@ -313,6 +313,15 @@
     });
   }
 
+  /* ---------- Glass highlight ---------- */
+  const honors = document.querySelector(".honors");
+  if (honors && matchMedia("(hover: hover)").matches) {
+    honors.addEventListener("pointermove", (event) => {
+      const rect = honors.getBoundingClientRect();
+      honors.style.setProperty("--glint", `${event.clientX - rect.left}px ${event.clientY - rect.top}px`);
+    });
+  }
+
   /* ---------- Copy BibTeX ---------- */
   const copyBtn = document.getElementById("copyBib");
   if (copyBtn) {
